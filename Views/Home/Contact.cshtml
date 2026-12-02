@@ -1,0 +1,54 @@
+@model ContactPage
+@{
+    ViewData["Title"] = "Contact";
+}
+<section class="inner-hero contact-hero">
+    <div class="container">
+        <div class="eyebrow"><span class="section-number">SAY HELLO /</span> GET IN TOUCH</div>
+        <h1>Let's make something <em>work better.</em></h1>
+        <p class="inner-lead">Have a project in mind, a question, or an idea you'd like to explore? Start a conversation.</p>
+    </div>
+</section>
+<section class="section contact-section">
+    <div class="container contact-grid">
+        <div class="contact-aside">
+            <div class="eyebrow"><span class="section-number">THE DETAILS /</span> A PERSONAL CONNECTION</div>
+            <h2>Good conversations lead to great things.</h2>
+            <p>Tell me a little about what you're looking for. There's no need for a perfect brief; a starting point is enough.</p>
+            <div class="contact-detail"><span>YOUR CONTACT</span><strong>Stephen McCabe</strong><p>Founder & Director</p></div>
+            <div class="contact-detail"><span>BASED IN</span><strong>London, UK</strong><p>Available for conversations wherever you're based.</p></div>
+        </div>
+        <div class="form-panel">
+            @if (Model.MailtoLink is not null)
+            {
+                <div class="form-result" role="status">
+                    <div class="eyebrow"><span class="status-dot"></span> YOUR MESSAGE IS READY</div>
+                    <h2>One more step.</h2>
+                    <p>Open the draft in your email app, review it and press send. Your message has not been sent yet.</p>
+                    <a class="button button-dark" href="@Model.MailtoLink">Open email draft <span aria-hidden="true">↗</span></a>
+                    <p><a class="text-link underline-link" asp-action="Contact">Start again</a></p>
+                </div>
+            }
+            else
+            {
+                <div class="form-heading"><h2>Tell me about it.</h2><p>A few details will help get the conversation started.</p></div>
+                @if (!Model.IsConfigured)
+                {
+                    <div class="form-notice" role="status">The contact form is not available yet. The site owner needs to configure a contact email address before enquiries can be prepared.</div>
+                }
+                @* The MVC form tag helper emits the antiforgery token required by the POST action. *@
+                <form asp-action="Contact" method="post">
+                    <div asp-validation-summary="ModelOnly" class="validation-summary" role="alert"></div>
+                    <div class="form-row">
+                        <div class="form-field"><label asp-for="Form.Name"></label><input asp-for="Form.Name" autocomplete="name" placeholder="Your name" /><span asp-validation-for="Form.Name"></span></div>
+                        <div class="form-field"><label asp-for="Form.Email"></label><input asp-for="Form.Email" autocomplete="email" placeholder="you@company.com" /><span asp-validation-for="Form.Email"></span></div>
+                    </div>
+                    <div class="form-field"><label asp-for="Form.Company"></label><input asp-for="Form.Company" autocomplete="organization" placeholder="Your company" /><span asp-validation-for="Form.Company"></span></div>
+                    <div class="form-field"><label asp-for="Form.Message"></label><textarea asp-for="Form.Message" rows="6" placeholder="A little about your project or idea..."></textarea><span asp-validation-for="Form.Message"></span></div>
+                    <button class="button button-dark" type="submit" disabled="@(!Model.IsConfigured)">Prepare email <span aria-hidden="true">↗</span></button>
+                    <p class="form-footnote">This prepares a draft in your email app. Nothing is sent until you review and send it yourself.</p>
+                </form>
+            }
+        </div>
+    </div>
+</section>

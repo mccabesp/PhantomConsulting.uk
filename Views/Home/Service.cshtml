@@ -1,0 +1,25 @@
+@model Service
+@{
+    ViewData["Title"] = Model.Title;
+}
+<section class="inner-hero">
+    <div class="container">
+        <a class="breadcrumb" asp-action="Index" asp-fragment="services">← All services</a>
+        <div class="inner-hero-grid">
+            <div><div class="eyebrow"><span class="section-number">@Model.Number /</span> WHAT I DO</div><h1>@Model.Title<span class="accent-period">.</span></h1><p class="inner-lead">@Model.Tagline</p></div>
+            <div class="detail-art" aria-hidden="true"><div class="detail-art-ring"></div><span>@Model.Number</span><small>THOUGHTFUL<br />BY DESIGN ↗</small></div>
+        </div>
+    </div>
+</section>
+<section class="section detail-section">
+    <div class="container detail-grid">
+        <div><div class="eyebrow"><span class="section-number">THE APPROACH /</span> @Model.Title.ToUpperInvariant()</div><h2>@Model.Introduction</h2><div class="capabilities"><span>AREAS OF FOCUS</span>@foreach (var capability in Model.Capabilities) { <div>@capability <span aria-hidden="true">↗</span></div> }</div></div>
+        <div class="detail-content">
+            @foreach (var item in Model.Sections)
+            {
+                <article><h3>@item.Title</h3><p>@item.Description</p></article>
+            }
+        </div>
+    </div>
+</section>
+<partial name="_ContactCallout" />

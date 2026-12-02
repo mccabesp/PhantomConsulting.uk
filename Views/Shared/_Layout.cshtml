@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Phantom Consulting helps businesses build considered software, AI and cloud solutions." />
+    <title>@ViewData["Title"] | Phantom Consulting</title>
+    <link rel="icon" href="~/images/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" asp-controller="Home" asp-action="Index" aria-label="Phantom Consulting home">
+                <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+                <span>phantom<span class="brand-light"> consulting</span><small>TECHNOLOGY WITH PURPOSE</small></span>
+            </a>
+            <nav aria-label="Main navigation">
+                <a asp-controller="Home" asp-action="Index" asp-fragment="services">Services</a>
+                <a asp-controller="Home" asp-action="About">About</a>
+                <a class="nav-contact" asp-controller="Home" asp-action="Contact">Let's talk <span aria-hidden="true">↗</span></a>
+            </nav>
+        </div>
+    </header>
+    <main id="main">
+        @RenderBody()
+    </main>
+    <footer class="site-footer">
+        <div class="container footer-main">
+            <div>
+                <a class="brand footer-brand" asp-controller="Home" asp-action="Index">
+                    <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+                    <span>phantom<span class="brand-light"> consulting</span><small>TECHNOLOGY WITH PURPOSE</small></span>
+                </a>
+                <p>Thoughtful software. Built for what matters.</p>
+            </div>
+            <div class="footer-links">
+                <div><span class="footer-label">EXPLORE</span><a asp-controller="Home" asp-action="Index" asp-fragment="services">Services</a><a asp-controller="Home" asp-action="About">About</a><a asp-controller="Home" asp-action="Contact">Contact</a></div>
+                <div><span class="footer-label">BASED IN</span><span>London, UK</span><span>Working with you, wherever you are.</span></div>
+            </div>
+        </div>
+        <div class="container footer-bottom"><span>© @DateTime.UtcNow.Year Phantom Consulting Ltd</span><span>Independent by design.</span></div>
+    </footer>
+</body>
+</html>
