@@ -62,3 +62,18 @@ nunit-*.xml
 *.crt
 *.key
 *.pem
+
+# Visual Studio
+.vs/
+
+# Rider / JetBrains
+.idea/
+
+# User settings
+*.user
+*.suo
+*.userosscache
+
+# ReSharper
+_ReSharper*/
+*.DotSettings.user
